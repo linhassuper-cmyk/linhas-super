@@ -5,420 +5,598 @@ index.html
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Linhas Super | Loja Oficial</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
-    --verde: #39ff14;
-    --preto: #080808;
-    --card: #171717;
+  --green:#39ff14;
+  --black:#080a08;
+  --panel:#121612;
+  --muted:#9aa39a;
+  --border:#263126;
 }
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: var(--preto);
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-header {
-    background: #050505;
-    padding: 22px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    border-bottom: 1px solid #292929;
-}
-
-.logo {
-    color: var(--verde);
-    font-size: 27px;
-    font-weight: 900;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-}
-
-nav a:hover {
-    color: var(--verde);
-}
-
-button {
-    cursor: pointer;
-}
-
-.cart-button, .buy-button {
-    background: var(--verde);
-    color: black;
-    border: none;
-    border-radius: 7px;
-    padding: 12px 17px;
-    font-weight: bold;
-}
-
-.banner {
-    text-align: center;
-    padding: 90px 20px;
-    background: radial-gradient(circle, #183411, #080808 70%);
-}
-
-.banner h1 {
-    font-size: clamp(35px, 6vw, 65px);
-    margin-bottom: 18px;
-}
-
-.banner h1 span, .section-title span {
-    color: var(--verde);
-}
-
-.banner p {
-    color: #ccc;
-    margin-bottom: 28px;
-    font-size: 17px;
-}
-
-.banner a {
-    display: inline-block;
-    background: var(--verde);
-    color: black;
-    padding: 15px 25px;
-    text-decoration: none;
-    border-radius: 7px;
-    font-weight: bold;
-}
-
-.section {
-    padding: 55px 7%;
-}
-
-.section-title {
-    font-size: 28px;
-    margin-bottom: 28px;
-}
-
-.categories, .products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 20px;
-}
-
-.category, .product {
-    background: var(--card);
-    border: 1px solid #292929;
-    border-radius: 12px;
-    padding: 25px 18px;
-    text-align: center;
-}
-
-.category .emoji, .product .emoji {
-    font-size: 48px;
-    margin-bottom: 15px;
-}
-
-.category h3 {
-    color: var(--verde);
-    margin-bottom: 9px;
-}
-
-.category p, .product p {
-    color: #bbb;
-    font-size: 14px;
-}
-
-.product h3 {
-    margin-bottom: 12px;
-}
-
-.product .price {
-    color: var(--verde);
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 16px;
-}
-
-.buy-button {
-    width: 100%;
-}
-
-.buy-button:hover, .cart-button:hover {
-    background: #28d900;
-}
-
-#cart {
-    display: none;
-    margin: 20px 7%;
-    padding: 25px;
-    background: var(--card);
-    border: 1px solid var(--verde);
-    border-radius: 12px;
-}
-
-#cart h2 {
-    color: var(--verde);
-    margin-bottom: 18px;
-}
-
-.cart-item {
-    padding: 10px 0;
-    border-bottom: 1px solid #333;
-}
-
-.remove {
-    background: #333;
-    color: white;
-    border: none;
-    padding: 6px 10px;
-    border-radius: 5px;
-    margin-left: 10px;
-}
-
-.total {
-    margin-top: 18px;
-    font-weight: bold;
-    color: var(--verde);
-}
-
-.checkout {
-    background: var(--verde);
-    border: none;
-    padding: 14px 20px;
-    margin-top: 18px;
-    border-radius: 7px;
-    font-weight: bold;
-}
-
-footer {
-    background: #050505;
-    border-top: 1px solid #292929;
-    padding: 35px 20px;
-    text-align: center;
-    color: #aaa;
-}
-
-footer strong {
-    color: var(--verde);
-}
-
-@media(max-width: 600px) {
-    header {
-        justify-content: center;
-    }
-
-    nav {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .section {
-        padding: 40px 5%;
-    }
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:#fff;font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:#080a08f5;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--green)}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:#fff;text-decoration:none;font-size:14px}
+.btn{background:var(--green);color:#071006;border:0;border-radius:8px;padding:12px 17px;font-weight:800}
+.btn:hover{filter:brightness(.9)}
+.btn.secondary{background:#202820;color:white;border:1px solid var(--border)}
+.btn.danger{background:#501b1b;color:#fff}
+.hero{padding:75px 6%;background:radial-gradient(ellipse at 80% 30%,#183719 0,transparent 55%)}
+.hero small{color:var(--green);font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(38px,7vw,70px);line-height:1;margin:18px 0;max-width:700px}
+.hero h1 span{color:var(--green)}
+.hero p{color:#b8c0b8;max-width:520px;line-height:1.7}
+.section{padding:35px 5%}
+.section h2{font-size:27px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+input,textarea,select{background:#0d110d;border:1px solid var(--border);border-radius:8px;color:white;padding:12px;width:100%}
+.toolbar input{max-width:350px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.card img{width:100%;height:210px;object-fit:cover;background:#1b211b}
+.card-content{padding:15px}
+.card h3{margin:0 0 8px}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.price{font-size:22px;color:var(--green);font-weight:900;margin:12px 0}
+.stock{font-size:12px;color:#a8b1a8}
+.card button{width:100%;margin-top:12px}
+footer{padding:35px 5%;border-top:1px solid var(--border);color:var(--muted);text-align:center}
+.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}
+.modal{background:#111711;border:1px solid var(--border);border-radius:14px;padding:22px;width:min(500px,100%);max-height:90vh;overflow:auto}
+.modal h2{margin-top:0}
+.modal label{display:block;font-size:13px;color:#bdc7bd;margin:12px 0 6px}
+.modal .btn{margin-top:12px}
+.admin{display:none;padding:30px 5%;min-height:70vh}
+.admin-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-list{margin-top:25px}
+.admin-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--panel);border:1px solid var(--border);border-radius:10px;margin:10px 0}
+.admin-item img{width:65px;height:65px;object-fit:cover;border-radius:8px}
+.admin-item .info{flex:1;min-width:0}
+.admin-item .info strong{display:block}
+.admin-item .actions{display:flex;gap:6px;flex-wrap:wrap}
+.admin-item button{padding:8px 10px}
+.empty{padding:40px;text-align:center;color:var(--muted);grid-column:1/-1}
+#cartCount{color:var(--green)}
+#message{margin-top:12px;color:var(--green);font-size:14px}
+.whatsapp-choice{display:grid;gap:10px;margin:15px 0}
+.whatsapp-choice button{width:100%;margin:0}
+.whatsapp-choice small{font-weight:normal}
+@media(max-width:600px){
+ header{padding:14px 4%}
+ nav{gap:10px}
+ nav a{font-size:12px}
+ .logo{font-size:20px}
+ .hero{padding:55px 6%}
+ .form-grid{grid-template-columns:1fr}
+ .admin-item{align-items:flex-start;flex-wrap:wrap}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-    <div class="logo">LINHAS SUPER</div>
-
-    <nav>
-        <a href="#inicio">Início</a>
-        <a href="#categorias">Categorias</a>
-        <a href="#produtos">Produtos</a>
-        <button class="cart-button" onclick="toggleCart()">
-            🛒 Carrinho (<span id="count">0</span>)
-        </button>
-    </nav>
+  <div class="logo">LINHAS <span>SUPER</span></div>
+  <nav>
+    <a href="#" onclick="showStore()">Loja</a>
+    <a href="#produtos" onclick="showStore()">Produtos</a>
+    <button class="btn secondary" onclick="openCart()">Carrinho <span id="cartCount">0</span></button>
+  </nav>
 </header>
 
-<section class="banner" id="inicio">
-    <h1>BEM-VINDO À <span>LINHAS SUPER</span></h1>
-    <p>Pipas, linhas e acessórios em um só lugar!</p>
-    <a href="#produtos">VER PRODUTOS</a>
-</section>
+<main id="store">
+  <section class="hero">
+    <small>QUALIDADE • VARIEDADE • CONFIANÇA</small>
+    <h1>SUA PAIXÃO<br>VAI <span>MAIS ALTO.</span></h1>
+    <p>Encontre linhas, pipas, rabiolas e acessórios para aproveitar cada momento.</p>
+    <a href="#produtos"><button class="btn">VER PRODUTOS</button></a>
+  </section>
 
-<section class="section" id="categorias">
-    <h2 class="section-title">NOSSAS <span>CATEGORIAS</span></h2>
-
-    <div class="categories">
-        <div class="category">
-            <div class="emoji">🧵</div>
-            <h3>Linhas</h3>
-            <p>Linhas comuns para pipas.</p>
-        </div>
-
-        <div class="category">
-            <div class="emoji">🪁</div>
-            <h3>Pipas</h3>
-            <p>Modelos e tamanhos variados.</p>
-        </div>
-
-        <div class="category">
-            <div class="emoji">🎡</div>
-            <h3>Carretilhas</h3>
-            <p>Suportes e acessórios.</p>
-        </div>
-
-        <div class="category">
-            <div class="emoji">🎨</div>
-            <h3>Acessórios</h3>
-            <p>Itens para sua diversão.</p>
-        </div>
+  <section class="section" id="produtos">
+    <h2>Produtos disponíveis</h2>
+    <p class="muted">Confira nosso catálogo e escolha seus produtos.</p>
+    <div class="toolbar">
+      <input id="search" placeholder="Buscar produto..." oninput="renderProducts()">
+      <button class="btn secondary" onclick="loadProducts()">Atualizar catálogo</button>
     </div>
-</section>
-
-<section class="section" id="produtos">
-    <h2 class="section-title">PRODUTOS EM <span>DESTAQUE</span></h2>
-
-    <div class="products">
-
-        <div class="product">
-            <div class="emoji">🧵</div>
-            <h3>Linha para Pipa</h3>
-            <p>Consulte disponibilidade e preço.</p>
-            <div class="price">Sob consulta</div>
-            <button class="buy-button" onclick="add('Linha para Pipa')">
-                ADICIONAR AO CARRINHO
-            </button>
-        </div>
-
-        <div class="product">
-            <div class="emoji">🪁</div>
-            <h3>Pipa Tradicional</h3>
-            <p>Consulte disponibilidade e preço.</p>
-            <div class="price">Sob consulta</div>
-            <button class="buy-button" onclick="add('Pipa Tradicional')">
-                ADICIONAR AO CARRINHO
-            </button>
-        </div>
-
-        <div class="product">
-            <div class="emoji">🎡</div>
-            <h3>Carretilha</h3>
-            <p>Consulte disponibilidade e preço.</p>
-            <div class="price">Sob consulta</div>
-            <button class="buy-button" onclick="add('Carretilha')">
-                ADICIONAR AO CARRINHO
-            </button>
-        </div>
-
-        <div class="product">
-            <div class="emoji">🎨</div>
-            <h3>Acessórios</h3>
-            <p>Consulte disponibilidade e preço.</p>
-            <div class="price">Sob consulta</div>
-            <button class="buy-button" onclick="add('Acessórios')">
-                ADICIONAR AO CARRINHO
-            </button>
-        </div>
-
+    <div class="grid" id="productGrid">
+      <div class="empty">Carregando produtos...</div>
     </div>
+  </section>
+</main>
+
+<section class="admin" id="admin">
+  <div class="admin-top">
+    <div>
+      <small style="color:var(--green)">LINHAS SUPER</small>
+      <h1>Painel administrativo</h1>
+      <p class="muted">Gerencie produtos, preços, fotos e estoque.</p>
+    </div>
+    <button class="btn secondary" onclick="logout()">Sair</button>
+  </div>
+
+  <div class="card" style="padding:20px;margin-top:25px">
+    <h2 id="formTitle">Cadastrar produto</h2>
+    <form id="productForm">
+      <input type="hidden" id="productId">
+      <div class="form-grid">
+        <div>
+          <label>Nome do produto *</label>
+          <input id="name" required placeholder="Ex.: Linha 500 jardas">
+        </div>
+        <div>
+          <label>Preço em reais *</label>
+          <input id="price" type="number" min="0" step="0.01" required placeholder="Ex.: 29.90">
+        </div>
+        <div>
+          <label>Quantidade em estoque</label>
+          <input id="stock" type="number" min="0" step="1" value="0">
+        </div>
+        <div>
+          <label>Foto do produto</label>
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+        </div>
+      </div>
+      <label>Descrição</label>
+      <textarea id="description" rows="3" placeholder="Descreva o produto..."></textarea>
+      <label><input type="checkbox" id="active" checked style="width:auto"> Produto ativo na loja</label>
+      <button class="btn" type="submit">SALVAR PRODUTO</button>
+      <button class="btn secondary" type="button" onclick="resetForm()">LIMPAR</button>
+      <div id="message"></div>
+    </form>
+  </div>
+
+  <div class="admin-list">
+    <h2>Produtos cadastrados</h2>
+    <div id="adminProducts"></div>
+  </div>
 </section>
-
-<div id="cart">
-    <h2>🛒 MEU CARRINHO</h2>
-    <div id="cart-list">Seu carrinho está vazio.</div>
-    <div class="total" id="total"></div>
-
-    <button class="checkout" onclick="checkout()">
-        FINALIZAR PEDIDO
-    </button>
-</div>
 
 <footer>
-    <h2><strong>LINHAS SUPER</strong></h2>
-    <p>Sua loja de pipas e acessórios.</p>
-    <br>
-    <p>© 2026 Linhas Super</p>
+  <strong>LINHAS <span style="color:var(--green)">SUPER</span></strong>
+  <p>Americana - SP | Enviamos para todo o Brasil</p>
+  <p class="muted">Retirada e envio pelos Correios. Consulte condições de pagamento.</p>
+  <button class="btn secondary" onclick="openLogin()">Acesso administrativo</button>
 </footer>
 
+<div class="overlay" id="loginOverlay">
+  <div class="modal">
+    <h2>Acesso administrativo</h2>
+    <p class="muted">Entre com o e-mail e a senha cadastrados.</p>
+    <form id="loginForm">
+      <label>E-mail</label>
+      <input id="email" type="email" required value="linhassuper@gmail.com">
+      <label>Senha</label>
+      <input id="password" type="password" required placeholder="Sua senha">
+      <button class="btn" type="submit">ENTRAR</button>
+      <button class="btn secondary" type="button" onclick="closeLogin()">CANCELAR</button>
+      <div id="loginMessage"></div>
+    </form>
+  </div>
+</div>
+
+<div class="overlay" id="cartOverlay">
+  <div class="modal">
+    <h2>Seu carrinho</h2>
+    <div id="cartItems"></div>
+    <h3 id="cartTotal">Total: R$ 0,00</h3>
+
+    <p class="muted">Escolha para qual WhatsApp deseja enviar seu pedido:</p>
+    <div class="whatsapp-choice">
+      <button class="btn" onclick="checkout('5511930183523')">
+        ENVIAR PARA WHATSAPP 1
+        <br><small>(11) 93018-3523</small>
+      </button>
+      <button class="btn" onclick="checkout('5519998316919')">
+        ENVIAR PARA WHATSAPP 2
+        <br><small>(19) 99831-6919</small>
+      </button>
+    </div>
+
+    <button class="btn secondary" onclick="closeCart()">CONTINUAR COMPRANDO</button>
+  </div>
+</div>
+
 <script>
+const SUPABASE_URL = "https://ivdyxylvojddmzzzexyk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_W1ryX1TS0wSYBmFiaquT_A_VQKry_2Y";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let products = [];
 let cart = [];
 
-function add(name) {
-    cart.push(name);
-    updateCart();
-    alert(name + " adicionado ao carrinho!");
+const money = value => Number(value || 0).toLocaleString("pt-BR", {
+  style:"currency",
+  currency:"BRL"
+});
+
+function showStore(){
+  document.getElementById("store").style.display="block";
+  document.getElementById("admin").style.display="none";
 }
 
-function updateCart() {
-    document.getElementById("count").textContent = cart.length;
+function showAdmin(){
+  document.getElementById("store").style.display="none";
+  document.getElementById("admin").style.display="block";
+  loadAdminProducts();
+  window.scrollTo(0,0);
+}
 
-    const list = document.getElementById("cart-list");
+function openLogin(){
+  document.getElementById("loginOverlay").style.display="flex";
+}
 
-    if (cart.length === 0) {
-        list.innerHTML = "Seu carrinho está vazio.";
-    } else {
-        list.innerHTML = cart.map((item, index) => `
-            <div class="cart-item">
-                ${item}
-                <button class="remove" onclick="removeItem(${index})">
-                    Remover
-                </button>
-            </div>
-        `).join("");
+function closeLogin(){
+  document.getElementById("loginOverlay").style.display="none";
+}
+
+function closeCart(){
+  document.getElementById("cartOverlay").style.display="none";
+}
+
+function openCart(){
+  renderCart();
+  document.getElementById("cartOverlay").style.display="flex";
+}
+
+async function loadProducts(){
+  const {data,error}=await db
+    .from("products")
+    .select("*")
+    .eq("active",true)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    document.getElementById("productGrid").innerHTML=
+      '<div class="empty">Não foi possível carregar os produtos. Atualize a página.</div>';
+    console.error(error);
+    return;
+  }
+
+  products=data||[];
+  renderProducts();
+}
+
+function renderProducts(){
+  const term=(document.getElementById("search").value||"").toLowerCase();
+
+  const list=products.filter(p=>
+    (p.name||"").toLowerCase().includes(term) ||
+    (p.description||"").toLowerCase().includes(term)
+  );
+
+  const grid=document.getElementById("productGrid");
+
+  if(!list.length){
+    grid.innerHTML='<div class="empty">Nenhum produto encontrado.</div>';
+    return;
+  }
+
+  grid.innerHTML=list.map(p=>`
+    <article class="card">
+      ${p.image_url
+        ? `<img src="${escapeAttr(p.image_url)}" alt="${escapeAttr(p.name)}">`
+        : '<div style="height:210px;display:grid;place-items:center;color:#738073">Imagem não cadastrada</div>'}
+      <div class="card-content">
+        <h3>${escapeHtml(p.name)}</h3>
+        <p class="muted">${escapeHtml(p.description||"")}</p>
+        <div class="price">${money(p.price)}</div>
+        <div class="stock">${Number(p.stock)>0?"Em estoque":"Consulte disponibilidade"}</div>
+        <button class="btn" onclick="addToCart(${Number(p.id)})"
+          ${Number(p.stock)<=0?"disabled":""}>
+          ADICIONAR AO CARRINHO
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function escapeHtml(s){
+  return String(s??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function escapeAttr(s){
+  return escapeHtml(s);
+}
+
+function addToCart(id){
+  const p=products.find(x=>Number(x.id)===id);
+  if(!p)return;
+
+  const item=cart.find(x=>Number(x.id)===id);
+
+  if(item){
+    if(item.quantity>=Number(p.stock)){
+      alert("Quantidade máxima disponível no estoque.");
+      return;
+    }
+    item.quantity++;
+  }else{
+    cart.push({...p,quantity:1});
+  }
+
+  document.getElementById("cartCount").textContent=
+    cart.reduce((n,x)=>n+x.quantity,0);
+
+  alert("Produto adicionado ao carrinho!");
+}
+
+function renderCart(){
+  const area=document.getElementById("cartItems");
+
+  if(!cart.length){
+    area.innerHTML='<p class="muted">Seu carrinho está vazio.</p>';
+  }else{
+    area.innerHTML=cart.map(p=>`
+      <div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+        <div>
+          <strong>${escapeHtml(p.name)}</strong>
+          <p class="muted">${p.quantity} × ${money(p.price)}</p>
+        </div>
+        <button class="btn danger" onclick="removeCart(${Number(p.id)})">Remover</button>
+      </div>
+    `).join("");
+  }
+
+  const total=cart.reduce((n,p)=>n+Number(p.price)*p.quantity,0);
+  document.getElementById("cartTotal").textContent="Total: "+money(total);
+}
+
+function removeCart(id){
+  cart=cart.filter(p=>Number(p.id)!==id);
+
+  document.getElementById("cartCount").textContent=
+    cart.reduce((n,x)=>n+x.quantity,0);
+
+  renderCart();
+}
+
+function checkout(phone){
+  if(!cart.length){
+    alert("Seu carrinho está vazio.");
+    return;
+  }
+
+  const validNumbers=["5511930183523","5519998316919"];
+
+  if(!validNumbers.includes(phone)){
+    alert("Número de WhatsApp inválido.");
+    return;
+  }
+
+  const lines=cart.map(p=>
+    `${p.quantity}x ${p.name} - ${money(p.price*p.quantity)}`
+  ).join("\n");
+
+  const total=cart.reduce(
+    (n,p)=>n+Number(p.price)*p.quantity,0
+  );
+
+  const msg=
+    `Olá! Quero fazer um pedido na Linhas Super:\n\n`+
+    `${lines}\n\n`+
+    `Total: ${money(total)}\n\n`+
+    `Como faço para finalizar?`;
+
+  const url=`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+
+  window.open(url,"_blank");
+}
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const message=document.getElementById("loginMessage");
+  message.textContent="Verificando acesso...";
+
+  const {error}=await db.auth.signInWithPassword({
+    email:document.getElementById("email").value.trim(),
+    password:document.getElementById("password").value
+  });
+
+  if(error){
+    message.textContent="Não foi possível entrar. Confira e-mail e senha.";
+    return;
+  }
+
+  message.textContent="";
+  closeLogin();
+  showAdmin();
+});
+
+async function logout(){
+  await db.auth.signOut();
+  showStore();
+  alert("Você saiu do painel administrativo.");
+}
+
+async function loadAdminProducts(){
+  const area=document.getElementById("adminProducts");
+  area.innerHTML="Carregando...";
+
+  const {data,error}=await db
+    .from("products")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    area.textContent="Erro ao carregar produtos.";
+    return;
+  }
+
+  if(!data.length){
+    area.innerHTML='<p class="muted">Ainda não há produtos cadastrados.</p>';
+    return;
+  }
+
+  area.innerHTML=data.map(p=>`
+    <div class="admin-item">
+      ${p.image_url?`<img src="${escapeAttr(p.image_url)}" alt="">`:""}
+      <div class="info">
+        <strong>${escapeHtml(p.name)}</strong>
+        <span class="muted">${money(p.price)} · Estoque: ${p.stock} · ${p.active?"Ativo":"Inativo"}</span>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" onclick="editProduct(${Number(p.id)})">Editar</button>
+        <button class="btn danger" onclick="deleteProduct(${Number(p.id)})">Excluir</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function editProduct(id){
+  const {data,error}=await db
+    .from("products")
+    .select("*")
+    .eq("id",id)
+    .single();
+
+  if(error){
+    alert("Não foi possível abrir o produto.");
+    return;
+  }
+
+  document.getElementById("productId").value=data.id;
+  document.getElementById("name").value=data.name||"";
+  document.getElementById("price").value=data.price??"";
+  document.getElementById("stock").value=data.stock??0;
+  document.getElementById("description").value=data.description||"";
+  document.getElementById("active").checked=!!data.active;
+  document.getElementById("formTitle").textContent="Editar produto";
+  document.getElementById("photo").value="";
+
+  window.scrollTo(0,0);
+}
+
+function resetForm(){
+  document.getElementById("productForm").reset();
+  document.getElementById("productId").value="";
+  document.getElementById("stock").value=0;
+  document.getElementById("active").checked=true;
+  document.getElementById("formTitle").textContent="Cadastrar produto";
+  document.getElementById("message").textContent="";
+}
+
+document.getElementById("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const message=document.getElementById("message");
+  message.textContent="Salvando produto...";
+
+  const id=document.getElementById("productId").value;
+  const name=document.getElementById("name").value.trim();
+  const price=Number(document.getElementById("price").value);
+  const stock=Math.max(0,Number(document.getElementById("stock").value)||0);
+  const description=document.getElementById("description").value.trim();
+  const active=document.getElementById("active").checked;
+
+  let image_url=null;
+
+  const file=document.getElementById("photo").files[0];
+
+  if(file){
+    if(file.size>5*1024*1024){
+      message.textContent="A imagem deve ter no máximo 5 MB.";
+      return;
     }
 
-    document.getElementById("total").textContent =
-        cart.length + " produto(s) selecionado(s). Preços sob consulta.";
-}
-
-function removeItem(index) {
-    cart.splice(index, 1);
-    updateCart();
-}
-
-function toggleCart() {
-    const panel = document.getElementById("cart");
-
-    panel.style.display =
-        panel.style.display === "block" ? "none" : "block";
-
-    updateCart();
-}
-
-function checkout() {
-    if (cart.length === 0) {
-        alert("Seu carrinho está vazio!");
-        return;
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+      message.textContent="Use JPG, PNG ou WEBP.";
+      return;
     }
 
-    const phone = prompt(
-        "Digite o WhatsApp da loja com código do Brasil e DDD, somente números (exemplo: 5511999999999):"
-    );
+    const ext=file.type==="image/png"?"png":
+      file.type==="image/webp"?"webp":"jpg";
 
-    if (!phone || !/^55\d{10,11}$/.test(phone)) {
-        alert("Número inválido. Confira o número e tente novamente.");
-        return;
+    const path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+
+    const {error:uploadError}=await db
+      .storage
+      .from("product-images")
+      .upload(path,file,{upsert:false});
+
+    if(uploadError){
+      message.textContent="Erro ao enviar a foto: "+uploadError.message;
+      return;
     }
 
-    const message =
-        "Olá! Quero fazer um pedido na Linhas Super:\n\n" +
-        cart.map(item => "- " + item).join("\n") +
-        "\n\nGostaria de consultar os preços e a disponibilidade.";
+    image_url=db.storage
+      .from("product-images")
+      .getPublicUrl(path).data.publicUrl;
+  }
 
-    window.open(
-        "https://wa.me/" + phone + "?text=" + encodeURIComponent(message),
-        "_blank"
-    );
+  const record={name,price,stock,description,active};
+
+  if(image_url){
+    record.image_url=image_url;
+  }
+
+  let result;
+
+  if(id){
+    result=await db
+      .from("products")
+      .update(record)
+      .eq("id",Number(id));
+  }else{
+    result=await db
+      .from("products")
+      .insert(record);
+  }
+
+  if(result.error){
+    message.textContent="Erro ao salvar: "+result.error.message;
+    return;
+  }
+
+  message.textContent="Produto salvo com sucesso!";
+  resetForm();
+
+  await loadAdminProducts();
+  await loadProducts();
+});
+
+async function deleteProduct(id){
+  if(!confirm("Tem certeza que deseja excluir este produto?"))return;
+
+  const {error}=await db
+    .from("products")
+    .delete()
+    .eq("id",id);
+
+  if(error){
+    alert("Não foi possível excluir: "+error.message);
+    return;
+  }
+
+  await loadAdminProducts();
+  await loadProducts();
 }
+
+async function start(){
+  await loadProducts();
+
+  const {data}=await db.auth.getSession();
+
+  if(data.session){
+    showAdmin();
+  }
+}
+
+start();
 </script>
-
 </body>
 </html>
-           
-
